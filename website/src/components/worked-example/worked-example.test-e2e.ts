@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { checkPlan } from 'jg-plans';
 import { expectNoHorizontalOverflow, waitForPageAssets } from 'jg-playwright';
 import { expectNoAxeViolations } from 'jg-playwright/axe';
 
@@ -75,6 +76,9 @@ for (const colorScheme of ['light', 'dark'] as const)
         .filter({ hasText: 'plan.md' });
       await expect(plan).toContainText('protocol: "0.2"');
       await expect(plan).toContainText('- AC-01: A search with no results explains why.');
+      await plan.getByRole('button', { name: 'Copy code', exact: true }).click();
+      const planSource = await page.evaluate(() => navigator.clipboard.readText());
+      expect(checkPlan({ plan: planSource })).toStrictEqual({ conforms: true, diagnostics: [] });
       await expect(
         example.getByRole('list', { name: 'Files the task touches' }).getByRole('listitem'),
       ).toHaveText(['SearchResults.tsx', 'SearchResults.test-e2e.ts']);

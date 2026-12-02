@@ -54,7 +54,7 @@ export const COPIED_SECTION_HEADINGS = ['Task scope', 'Reading a session'] as co
 
 export const PLANNING_PROTOCOL_HEADING = 'jg-plans protocol 0.2';
 // one native planning contract, shared by all eight document-reading workflows
-export const PLANNING_RUNTIME_MINIMUM_VERSION = '0.6.1';
+export const PLANNING_RUNTIME_MINIMUM_VERSION = '0.7.0';
 export const PLANNING_PROTOCOL_SKILLS = [
   'jg-plan',
   'jg-breakdown',

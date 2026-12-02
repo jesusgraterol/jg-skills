@@ -1,6 +1,7 @@
 import { buildLlmsText as buildLlmsTextFile } from 'jg-site';
 
 import { SITE_CONFIG } from '../../site.config.ts';
+import { PLANNING_RUNTIME_MINIMUM_VERSION } from '../skill-catalog/constants.ts';
 
 import type { ILlmsSkill } from './types.ts';
 
@@ -21,7 +22,7 @@ export const buildLlmsText = (skills: readonly ILlmsSkill[]): string =>
       {
         heading: 'Planning runtime',
         body: [
-          'Use project-local jg-plans 0.6.1 or newer with CLI schema 3 (Node.js 24.15+). Plans record per-repository delivery targets; done means implemented and delivered means verified delivery. Skills never install it automatically; no-plan tasks and code-only reviews need no CLI.',
+          `Use project-local jg-plans ${PLANNING_RUNTIME_MINIMUM_VERSION} or newer with CLI schema 3 (Node.js 24.15+). Plans record per-repository delivery targets. Done means implemented and delivered means verified delivery. Skills never install it automatically. No-plan tasks and code-only reviews need no CLI.`,
           '',
           '```bash',
           SITE_CONFIG.commands.runtimeInstall,
