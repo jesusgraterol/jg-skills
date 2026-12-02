@@ -3,8 +3,13 @@ import { expect, test } from '@playwright/test';
 import { SITE_CONFIG } from '../../site.config.ts';
 
 test.describe('install command', () => {
-  test('renders each command exactly, with no extra whitespace', async ({ page }) => {
+  test('renders the runtime requirement and each install command with exact spacing', async ({
+    page,
+  }) => {
     await page.goto('/');
+    await expect(page.getByText('Planning workflows require')).toContainText(
+      /jg-plans \d+\.\d+\.\d+ or newer/u,
+    );
 
     for (const [id, command] of [
       ['hero-install-command', SITE_CONFIG.commands.install],
