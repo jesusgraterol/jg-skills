@@ -28,12 +28,12 @@ import {
 import { PLANNING_PROTOCOL_SKILLS } from './constants.ts';
 
 describe('planning protocol contract', () => {
-  const command = 'npm install --save-dev --save-exact jg-plans@0.6.1';
+  const command = 'npm install --save-dev --save-exact jg-plans@0.7.0';
   const exclusions = '["created_at","updated_at","revision","status","priority","delivery"]';
-  const body = `## jg-plans protocol 0.2\n\nPersisted documents require jg-plans >=0.6.1 with CLI schema 3; require schemaVersion 3. Install jg-plans@0.6.1.\n\ninspect --fingerprint-exclude '${exclusions}'\n\n## Workflow\n\nUse it.`;
+  const body = `## jg-plans protocol 0.2\n\nPersisted documents require jg-plans >=0.7.0 with CLI schema 3; require schemaVersion 3. Install jg-plans@0.7.0.\n\ninspect --fingerprint-exclude '${exclusions}'\n\n## Workflow\n\nUse it.`;
   const documents = () =>
     PLANNING_PROTOCOL_SKILLS.map((name) => ({ name, kind: 'explicit' as const, body }));
-  test.each(['0.6.1', '0.6.2', '0.10.0', '1.0.0'])(
+  test.each(['0.7.0', '0.7.1', '0.10.0', '1.0.0'])(
     'accepts eight identical native contracts with dependency %s',
     (dependency) => {
       expect(() =>
@@ -60,15 +60,16 @@ describe('planning protocol contract', () => {
     if (defect === 'extra-skill') skills.push({ name: 'jg-push', kind: 'explicit', body });
     if (defect === 'duplicate-skill') skills.push({ ...skills[0]! });
     if (defect === 'drift') skills[0]!.body = body.replace('Persisted', 'Saved');
-    expect(() => assertPlanningProtocol(skills, command, '0.6.1')).toThrow(
+    expect(() => assertPlanningProtocol(skills, command, '0.7.0')).toThrow(
       'Planning skills have missing, duplicate, extra, or differing protocol sections',
     );
   });
   test.each([
-    ['npm install --save-dev --save-exact jg-plans@0.6.2', '0.6.2'],
-    ['npx jg-plans@0.6.1', '0.6.1'],
+    ['npm install --save-dev --save-exact jg-plans@0.7.1', '0.7.1'],
+    ['npx jg-plans@0.7.0', '0.7.0'],
+    [command, '0.6.1'],
     [command, '0.1.0'],
-    [command, '^0.6.1'],
+    [command, '^0.7.0'],
     [command, ''],
   ])('rejects inconsistent setup/dependency %s / %s', (setup, dependency) => {
     expect(() => assertPlanningProtocol(documents(), setup, dependency)).toThrow(
@@ -76,8 +77,8 @@ describe('planning protocol contract', () => {
     );
   });
   test.each([
-    ['another pin', (text: string) => text.replaceAll('@0.6.1', '@0.1.2')],
-    ['no minimum', (text: string) => text.replace('>=0.6.1', 'any version')],
+    ['another pin', (text: string) => text.replaceAll('@0.7.0', '@0.1.2')],
+    ['no minimum', (text: string) => text.replace('>=0.7.0', 'any version')],
     ['different CLI schema', (text: string) => text.replace('CLI schema 3', 'CLI schema 99')],
     [
       'different envelope schema',
@@ -102,7 +103,7 @@ describe('planning protocol contract', () => {
       assertPlanningProtocol(
         documents().map((skill) => ({ ...skill, body: change(skill.body) })),
         command,
-        '0.6.1',
+        '0.7.0',
       ),
     ).toThrow('Planning runtime pins and setup do not agree');
   });

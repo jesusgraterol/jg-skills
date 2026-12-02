@@ -21,7 +21,8 @@ describe('buildLlmsText', () => {
       '## Install\n\n```bash\nnpx skills add jesusgraterol/jg-skills --skill "*" -y\n```\n',
     );
     expect(text).toContain('## Planning runtime');
-    expect(text).toContain('npm install --save-dev --save-exact jg-plans@0.6.1');
+    expect(text).toContain('Use project-local jg-plans 0.7.0 or newer with CLI schema 3');
+    expect(text).toContain('npm install --save-dev --save-exact jg-plans@0.7.0');
     expect(text).toContain('Skills never install it automatically');
     expect(text).toContain(
       '- [jg-plan](https://jg-skills.jesusgraterol.dev/skills/jg-plan/): Create or revise a plan. Save it for approval.',
