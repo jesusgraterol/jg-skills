@@ -89,7 +89,7 @@ npm install --save-dev --save-exact jg-plans@0.7.0
 
 The eight planning reader/writer skills use this one native contract. Use the project's existing manager and installed CLI, or its documented built entry when developing jg-plans. This repository keeps tooling in `website/`: run `npm ci` there and use `website/node_modules/.bin/jg-plans` from the root. Runtime consumers retain their production dependency. Skills never install automatically or use global executables. No-plan tasks, code-only reviews, brainstorming and pause need no planning CLI.
 
-Plans may retain cancelled or superseded criteria with an optional note. Only active criteria count toward progress. A milestone may record a size supplied by the coding agent.
+Plans may retain cancelled or superseded criteria with an optional note. Only active criteria count toward progress. `jg-breakdown` estimates milestone sizes when the scope is clear enough. Sizes are optional.
 
 New plans use `jg-plans/<timestamp>_<slug>/`. They record priority, affected repositories, a required delivery map from each repository to its defined stop, and any new error codes. Each repository's `docs/delivery.md` defines ordered stops, a default, operators, procedures and preconditions. Approving the plan covers the selected agent-operated delivery steps, including publication and deployment. A developer-operated step remains the developer's; later verification confirms it before delivery is complete.
 
