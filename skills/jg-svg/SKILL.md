@@ -37,7 +37,9 @@ These files belong to this skill and hold rules that apply only to some work. Re
 
 ## Drawing icons
 
-New icons follow Lucide's icon design rules, so they sit well beside Lucide icons and each other:
+Preserve the approved design of logos and brand marks, even when they appear in the interface.
+
+Apply Lucide's design rules only to new interface icons.
 
 - a 24 by 24 canvas, with at least 1 pixel of padding to its edge
 - 2-pixel strokes centered on their paths, with round caps and round joins, drawn with `fill="none"` and `stroke="currentColor"`
