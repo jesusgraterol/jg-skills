@@ -49,7 +49,11 @@ const OPTIONAL_BUILD_STEPS = [
 
 // review, publish and verify the whole task delivery
 const SHIP_STEPS = [
-  { command: 'jg-review', isOptional: false, text: 'Check the change before it ships.' },
+  {
+    command: 'jg-review',
+    isOptional: false,
+    text: 'Check everything built so far, and see what was covered.',
+  },
   { command: 'jg-push', isOptional: false, text: "Commit and push the task's files." },
   {
     command: 'jg-deliver',
@@ -59,7 +63,7 @@ const SHIP_STEPS = [
   {
     command: 'jg-review-session',
     isOptional: true,
-    text: 'Check the delivered work from a fresh session.',
+    text: 'Check everything built from a fresh session.',
   },
 ] as const satisfies readonly IWorkflowStep[];
 

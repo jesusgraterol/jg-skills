@@ -49,7 +49,7 @@ test.describe('session demo', () => {
         'You /jg-execute',
         'Claude Code Implementation and checks complete. Work is local and uncommitted; delivery remains.',
         'You /jg-review',
-        'Claude Code No blocking findings. Ready for jg-deliver.',
+        'Claude Code Covered the whole plan: 2 uncommitted files. No blocking findings. Ready for jg-deliver.',
         'You /jg-deliver',
         'Claude Code Committed, pushed and merged into development. Task resources removed. Safe to close: yes.',
       ],

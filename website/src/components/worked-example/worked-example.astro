@@ -39,12 +39,13 @@ const steps = [
     label: 'Review',
     skill: 'jg-review',
     command: '/jg-review',
-    title: 'Review the actual task scope.',
-    outcome: 'The review checks the change and its evidence against each acceptance criterion.',
+    title: 'Review everything the plan built.',
+    outcome:
+      'The review says what it covered, then checks the work and its evidence against each acceptance criterion.',
     artifact: 'Review excerpt · expected successful result',
     artifactType: 'text',
     source:
-      'Task scope\nSearchResults.tsx\nSearchResults.test-e2e.ts\n\nAC-01, AC-02, AC-03: met on evidence\nNo blocking findings.\nVerdict: Ready to commit',
+      'Covered: the whole plan, 2 uncommitted files\n  SearchResults.tsx\n  SearchResults.test-e2e.ts\nNot covered: nothing\n\nAC-01, AC-02, AC-03: met on evidence\nNo blocking findings.\nVerdict: Ready to commit: the whole plan',
     authority: 'It reads the actual changes and never commits or pushes them.',
   },
   {

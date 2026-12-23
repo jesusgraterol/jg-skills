@@ -264,15 +264,15 @@ export const SKILL_CATALOG = {
     examples: [
       {
         invocation: 'jg-review',
-        label: 'Task changes',
+        label: 'Plan or task',
         outcome:
-          "Reviews the task's changes, and how they follow the plan when you are building one, then answers Ready to commit, Not ready, or Review incomplete.",
+          'Says what it covers, then reviews everything built so far, committed or not. The verdict names the coverage, such as Ready to commit: milestones 1–3 of 5. It is never clean while part of the work is missing from the review.',
       },
       {
         invocation: 'jg-review',
-        label: 'Finished plan',
+        label: 'After a fix',
         outcome:
-          "After a plan's last milestone is pushed, reviews everything committed for the plan against the whole plan and answers Plan implemented as agreed, Not ready, or Review incomplete.",
+          'Rechecks the fix and what it affects, and names the parts carried over from the earlier review because nothing they rely on changed.',
       },
       {
         invocation: 'jg-review main',
@@ -285,11 +285,11 @@ export const SKILL_CATALOG = {
     kind: 'explicit',
     order: 11,
     searchDescription:
-      "An explicit-only agent skill for Claude Code and Codex that reviews a task's changes, a finished plan, or a branch, and issues a readiness verdict.",
+      'An explicit-only agent skill for Claude Code and Codex that reviews a whole plan, task, or branch, says what it covered, and gives a verdict.',
     searchTitle: 'jg-review: Code review for Claude Code and Codex',
     stage: 'ship',
     whenToUse:
-      "Use it before committing a task's changes, before merging a branch into its target, or after a plan's last milestone is pushed.",
+      "Use it to check everything built so far: before committing, after a plan's last milestone, or before merging a branch into its target.",
   },
   'jg-push': {
     access: 'commits-and-pushes',
@@ -342,7 +342,7 @@ export const SKILL_CATALOG = {
       {
         invocation: 'jg-review-session org-api-keys',
         outcome:
-          'Checks the commits, pull requests, and claims of the session that built organization API keys against its plan and milestones. A clean result gives a short Everything checks out verdict and says Nothing to forward. Issues or doubts receive a copyable assessment naming the session to send it to; your next-step instructions stay outside the block. A full report is available on request.',
+          'Checks the commits, uncommitted work, pull requests, and claims of the session that built organization API keys against its plan and milestones, and says what it covered. A clean result gives a short Checks out verdict naming the milestones and says Nothing to forward. Issues or doubts receive a copyable assessment naming the session to send it to; your next-step instructions stay outside the block. A full report is available on request.',
       },
     ],
     icon: 'clipboard-check',
@@ -350,10 +350,10 @@ export const SKILL_CATALOG = {
     order: 14,
     searchDescription:
       'An explicit-only agent skill for Claude Code and Codex that checks what another session built against its plan, milestones, and your decisions.',
-    searchTitle: "jg-review-session: Review another agent's delivered work",
+    searchTitle: 'jg-review-session: Review what another agent built',
     stage: 'ship',
     whenToUse:
-      "Use it from a fresh session or a different agent once a plan's milestones are built, to confirm the work matches what you agreed.",
+      'Use it from a fresh session or a different agent, during a plan or once it is built, to confirm the work matches what you agreed.',
   },
   'jg-feedback': {
     access: 'read-only',
