@@ -71,4 +71,4 @@
 
 ## Checking the result
 
-Run `npm run dev` in `website/` and look at the skill's card on the home page and its own page, at 320 and 1280 pixels wide, in light and dark themes, zoomed in, next to the other cards in its group. Then run `npm run check`.
+Run `npm run dev` in `website/` and look at the skill's card on the home page and its own page, at 320 and 1280 pixels wide, in light and dark themes, zoomed in, next to the other cards in its group. Then run `npm run check:full`.

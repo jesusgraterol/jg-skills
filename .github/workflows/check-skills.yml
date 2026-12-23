@@ -32,8 +32,9 @@ jobs:
           cache: npm
           cache-dependency-path: website/package-lock.json
 
+      # skips npm's vulnerability report, which never fails the install and can add most of a minute
       - name: Install dependencies
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --no-audit
 
       - name: Check skill metadata, instructions and references
         run: npm run skills:check

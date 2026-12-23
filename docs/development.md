@@ -52,22 +52,35 @@ npx playwright install chromium
 npm run dev
 ```
 
-| Command                   | Purpose                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------- |
-| `npm run dev`             | Start the Astro development server. If an edit under `skills/` does not appear, restart it.         |
-| `npm run build`           | Generate the site in `dist/` and verify every skill page, metadata, link, and `llms.txt`.           |
-| `npm run preview`         | Serve the current production build locally.                                                         |
-| `npm run check`           | Run unit tests, typechecking, linting, formatting, the build, integration tests, and browser tests. |
-| `npm run skills:check`    | Validate installable skill metadata, instructions and references without building the website.      |
-| `npm test`                | Run the unit, integration, and end-to-end test categories.                                          |
-| `npm run format`          | Format the website files.                                                                           |
-| `npm run assets:generate` | Regenerate the committed open-graph image from its HTML template.                                   |
+| Command                   | Purpose                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run dev`             | Start the Astro development server. If an edit under `skills/` does not appear, restart it.      |
+| `npm run build`           | Generate the site in `dist/` and verify every skill page, metadata, link, and `llms.txt`.        |
+| `npm run preview`         | Serve the current production build locally.                                                      |
+| `npm run check`           | Run unit tests, typechecking, linting, formatting, the build, and integration tests, as CI does. |
+| `npm run check:full`      | Run `npm run check`, then the browser tests on the same build.                                   |
+| `npm run skills:check`    | Validate installable skill metadata, instructions and references without building the website.   |
+| `npm test`                | Run the unit and integration tests.                                                              |
+| `npm run test:full`       | Run `npm test`, then the browser tests on the same build.                                        |
+| `npm run test:e2e`        | Build the site, then run the browser tests.                                                      |
+| `npm run format`          | Format the website files.                                                                        |
+| `npm run assets:generate` | Regenerate the committed open-graph image from its HTML template.                                |
 
 The build fails when the site catalog in `website/src/site.config.ts` and the skill folders disagree, when a skill name differs from its directory, when a skill's frontmatter flag or Codex policy doesn't match its kind in the catalog, when a skill's search title or description would be cut off in search results, when a skill's shared `## Invocation` or `## Application` section drifts from the other skills of its kind, when a `## Task scope` or `## Reading a session` copy differs from the other skills that carry it, when the eight planning protocol copies are missing, duplicated, extra, or different, when their supported runtime/setup/development pins disagree, when an implicit skill has no version line, when a skill or reference file links to a section of a document or names another skill with a `/` or `$` prefix, when a skill names a reference file that doesn't exist or has one it never names, when a reference path isn't a kebab-case Markdown file directly in `references/` or that folder holds a nested or non-Markdown file, when a skill or reference file renders an element Markdown doesn't produce, a comment, an event handler, or a URL whose scheme isn't `http`, `https`, or `mailto`, when an explicit skill has reference files, when a reference names another reference, when a `SKILL.md` or reference file is larger than 25,600 bytes, when a built page links to a missing fragment, repeats an element ID, or holds an event handler or a URL with any other scheme, when `robots.txt` doesn't name the sitemap index, or when the 404 page names a canonical URL. The type check fails when a skill's icon is missing or doesn't match its kind. When you add, change, rename, or remove a skill, follow [`docs/skill-guidelines.md`](../docs/skill-guidelines.md).
 
+### Browser tests
+
+Browser tests cover layout down to 320 pixels, light and dark themes, keyboard use, accessibility, copy buttons, and pages without JavaScript. CI doesn't run them, so that they don't slow down deployments. Nothing after a push catches what they would have found, so run them before pushing:
+
+- a change to components, layouts, pages, styles, the browser tests themselves, or their configuration
+- an upgrade of Astro, Tailwind CSS, `jg-personal-astro-ui`, or Playwright
+- a skill's name or card text, or new formatting in its Markdown, such as a table or a code block; ordinary wording changes don't need them
+
+Run `npm run check:full`, or after a build only the affected files, such as `npm run test:e2e:artifact -- src/components/skill-document/skill-document.test-e2e.ts`. They need Chromium from the setup step above.
+
 ### Deployment
 
-`.github/workflows/check-skills.yml` verifies actual skill sources and installation on pull requests and main pushes, without rendering the website or installing a browser. `.github/workflows/pages.yml` independently verifies and deploys the website on main pushes or explicit dispatches. Website failure does not block skill distribution. The site expects to be served at the root of `https://jg-skills.jesusgraterol.dev`, so before the first deployment:
+`.github/workflows/check-skills.yml` verifies actual skill sources and installation on pull requests and main pushes, without rendering the website or installing a browser. `.github/workflows/pages.yml` independently runs `npm run check` and deploys the website on main pushes or explicit dispatches. Website failure does not block skill distribution. The site expects to be served at the root of `https://jg-skills.jesusgraterol.dev`, so before the first deployment:
 
 1. Set the repository's GitHub Pages source to GitHub Actions.
 2. Add the custom domain `jg-skills.jesusgraterol.dev`.
