@@ -155,7 +155,7 @@ Layouts hold up with long, real content at every width:
 Application UIs, meaning signed-in or task-focused apps rather than content or marketing sites, must look and feel like native apps on phones and tablets:
 
 - Never block zoom (WCAG 1.4.4). The viewport is `width=device-width, initial-scale=1, viewport-fit=cover`, without `maximum-scale`, `user-scalable=no`, or a pinch-blocking `touch-action` on `html` or `body`.
-- Focusing a field never zooms the page. iOS Safari zooms into focused fields whose text is smaller than 16px, an undocumented but long-standing threshold, so on touch devices keep inputs, selects, and editors at 16px or larger, for example with `text-base pointer-fine:text-sm` (4.1+), and check by focusing them in iOS Safari or its simulator.
+- Focusing a field never zooms the page. iOS Safari zooms into focused fields whose text is smaller than 16px, an undocumented but long-standing threshold, so on touch devices keep inputs, selects, and editors at 16px or larger, for example with `text-base pointer-fine:text-sm` (4.1+), and check their computed font size under touch emulation.
 - Content never sits under notches, status bars, or the home indicator: pad fixed bars, sheets, and edge-to-edge sections with `max(<spacing>, env(safe-area-inset-*))` arbitrary values, since Tailwind has no safe-area utilities.
 - Full-height layouts fit the visible viewport: `h-dvh` for fixed app shells and `min-h-svh` for growing pages, never `h-screen` or `100vh`.
 - The on-screen keyboard never hides the focused field or its submit action, and bottom bars never ride above it. Prefer `interactive-widget=resizes-content` in the viewport for composer screens (Chromium Android 108+; Safari ignores it), and use `visualViewport` where Safari needs it.

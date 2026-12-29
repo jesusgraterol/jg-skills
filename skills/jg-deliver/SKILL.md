@@ -37,7 +37,7 @@ Build this report from fresh Git, remote and repository-documented publication/d
 - Deployment/publication: verified revision or version and its source match, not a successful command alone; say not required when the target has none.
 - Cleanup: task worktree, local/remote task branches, temporary folders and claims removed; name retained resources and why.
 
-End with exactly one conclusion: `Safe to close: yes` or `Safe to close: no, because …`. Yes requires completed implementation, every selected delivery step verified, and task-owned disposable resources removed. Do not turn another owner's dirty or unique work into this task's source or cleanup. A developer-operated step still outstanding, failed/unavailable verification, unknown resource ownership, or an active task worktree means no. A recorded done/delivered marker or another session's report is not live delivery evidence.
+End with exactly one conclusion: `Safe to close: yes` or `Safe to close: no, because …`. Yes requires completed implementation, every selected delivery step verified, and task-owned disposable resources removed. Do not turn another owner's dirty or unique work into this task's source or cleanup. A developer-operated step still outstanding, failed verification, unavailable required verification, unknown resource ownership, or an active task worktree means no. A recorded done/delivered marker or another session's report is not live delivery evidence.
 
 ## Workflow
 

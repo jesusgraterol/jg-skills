@@ -43,7 +43,7 @@ A directly invoked jg-debug-session may hand off a demonstrated, contained repai
    - Inspect the selected current documents. For an existing sequence, validate its jg_skills binding: plan_id equals the current plan id, plan_revision equals its revision, and plan_content_sha256 equals the current structural fingerprint excluding exactly created_at, updated_at, revision, status, priority, and delivery. Missing/invalid/stale/unavailable binding requires jg-breakdown before selecting work, even when all markers say done. A deliberately absent sequence needs no binding. Do not stamp or repair bindings here.
    - Confirm the plan still matches the repository. Stop and report if it doesn't.
    - For a plan with `protocol: "0.2"`, run `<local-cli> check --directory <path> --json`. If it reports errors, stop and recommend `jg-plan` for plan.md errors or `jg-breakdown` for milestones.md and coverage errors; never execute a nonconforming 0.2 plan.
-   - Look for blockers you can spot up front, such as missing access, checks that cannot run, or unmet dependencies on earlier milestones.
+   - Look for blockers you can spot up front, such as missing access, required checks that cannot run, or unmet dependencies on earlier milestones.
    - In autonomous mode:
      - `jg-review`, `jg-push` and `jg-deliver` are explicit-only skills, so don't invoke them. Read their `SKILL.md` files from neighboring folders, and stop with an install hint if one is missing. Following each file from this workflow counts as developer invocation, within the selected scope. Read plan targets or planless repository defaults before effects; delivery runs only after the whole-task review.
      - Reconcile local changes for already done units. Review and push known task-owned changes already authorized for publication first as their own unit. Ask only when their scope, ownership or publication intent is unresolved; later pushes must not silently include another owner's work.
@@ -76,7 +76,7 @@ A directly invoked jg-debug-session may hand off a demonstrated, contained repai
    - a decision or a review finding you shouldn't settle alone, including one the review says needs the developer's decision
    - a change to the agreed scope
    - a destructive action the plan doesn't call for
-   - a check that cannot run
+   - a required check that cannot run; one that needs a person or a physical device is not required unless the developer or the repository explicitly makes it blocking
    - the same failure or blocking finding survives three fix attempts
    - a review that ends in `Review incomplete`, or three review rounds that still report blocking findings
    - a merge conflict, a rejected or failed push, or `jg-push` stopping before it pushes
