@@ -76,7 +76,8 @@ The agent loads this skill on its own when a task touches its area. This skill's
 
 - Remote caching, weighed against access control for the shared cache and the risk of poisoned entries.
 - (2.1+) `--affected` in CI, which is only as accurate as the base ref it compares against.
-- (2.10+) Deferred `inputs` modes, `jit` and `dependencyOutputs`, and local cache limits with `cacheMaxAge` and `cacheMaxSize` in the root `turbo.json`.
+- (2.9.1+) Local cache limits with `cacheMaxAge` and `cacheMaxSize` in the root `turbo.json`.
+- (2.10+) Deferred `inputs` modes, `jit` and `dependencyOutputs`.
 - (2.4+) `turbo boundaries`, still experimental, to enforce which packages may import which.
 
 ## Verification
